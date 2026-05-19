@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Marketplace Viewer</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Apify scrape viewer</p>
+          <h1>Resultados de Marketplace</h1>
+          <p class="subcopy">Filtra publicaciones, compara precios y abre cada item directo en Facebook Marketplace.</p>
+        </div>
+        <div class="source-pill" id="sourceMeta">Cargando datos</div>
+      </header>
+
+      <section class="upload-panel" aria-label="Cargar dataset JSON">
+        <div>
+          <h2>Cargar otro scrape</h2>
+          <p id="uploadStatus">Podes cargar un JSON exportado de Apify u otro scraper similar. El archivo se procesa en tu navegador.</p>
+        </div>
+        <label class="file-button">
+          <input id="jsonFileInput" type="file" accept="application/json,.json">
+          <span>Cargar JSON</span>
+        </label>
+      </section>
+
+      <section class="stats-grid" aria-label="Resumen de resultados">
+        <article class="stat">
+          <span class="stat-label">Visibles</span>
+          <strong id="visibleCount">0</strong>
+        </article>
+        <article class="stat">
+          <span class="stat-label">Precio promedio</span>
+          <strong id="avgPrice">$0</strong>
+        </article>
+        <article class="stat">
+          <span class="stat-label">Minimo</span>
+          <strong id="minPrice">$0</strong>
+        </article>
+        <article class="stat">
+          <span class="stat-label">Maximo</span>
+          <strong id="maxPrice">$0</strong>
+        </article>
+      </section>
+
+      <section class="controls" aria-label="Filtros">
+        <label class="field field-wide">
+          <span>Buscar</span>
+          <input id="searchInput" type="search" placeholder="Titulo, descripcion, ciudad">
+        </label>
+
+        <label class="field">
+          <span>Precio min.</span>
+          <input id="minInput" type="number" min="0" inputmode="numeric" placeholder="0">
+        </label>
+
+        <label class="field">
+          <span>Precio max.</span>
+          <input id="maxInput" type="number" min="0" inputmode="numeric" placeholder="950000">
+        </label>
+
+        <label class="field">
+          <span>Condicion</span>
+          <select id="conditionSelect">
+            <option value="">Todas</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Ordenar</span>
+          <select id="sortSelect">
+            <option value="dateDesc">Mas recientes</option>
+            <option value="priceAsc">Precio menor</option>
+            <option value="priceDesc">Precio mayor</option>
+            <option value="titleAsc">Titulo A-Z</option>
+          </select>
+        </label>
+
+        <div class="toggle-row" role="group" aria-label="Filtros rapidos">
+          <label class="check">
+            <input id="hideSoldToggle" type="checkbox" checked>
+            <span>Ocultar vendidos</span>
+          </label>
+          <label class="check">
+            <input id="pricedOnlyToggle" type="checkbox" checked>
+            <span>Solo con precio</span>
+          </label>
+        </div>
+      </section>
+
+      <section class="zone-panel" aria-label="Filtro de zona">
+        <div class="zone-head">
+          <div>
+            <h2>Zona</h2>
+            <p id="zoneStatus">Elegis varias ciudades o un radio alrededor de una ubicacion.</p>
+          </div>
+          <button class="ghost-button" id="clearZoneButton" type="button">Limpiar zona</button>
+        </div>
+
+        <div class="zone-grid">
+          <label class="field">
+            <span>Centro del radio</span>
+            <select id="centerCitySelect">
+              <option value="">Sin centro</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Radio</span>
+            <select id="radiusSelect">
+              <option value="0">Sin radio</option>
+              <option value="5">5 km</option>
+              <option value="10">10 km</option>
+              <option value="25">25 km</option>
+              <option value="50">50 km</option>
+              <option value="100">100 km</option>
+              <option value="200">200 km</option>
+            </select>
+          </label>
+
+          <button class="location-button" id="useLocationButton" type="button">Usar mi ubicacion</button>
+        </div>
+
+        <div class="city-filter">
+          <div class="city-filter-head">
+            <span>Ciudades</span>
+            <span id="cityCount">Todas</span>
+          </div>
+          <div class="city-checks" id="cityChecks"></div>
+        </div>
+      </section>
+
+      <section class="results-head">
+        <h2>Publicaciones</h2>
+        <button class="ghost-button" id="resetButton" type="button">Limpiar filtros</button>
+      </section>
+
+      <section class="grid" id="resultsGrid" aria-live="polite"></section>
+      <section class="empty" id="emptyState" hidden>
+        <h2>No hay resultados con esos filtros</h2>
+        <p>Proba ampliar el rango de precio, cambiar la ciudad o limpiar la busqueda.</p>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
